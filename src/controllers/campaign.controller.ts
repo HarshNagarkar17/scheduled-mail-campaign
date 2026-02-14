@@ -4,9 +4,9 @@ import { db } from "src/lib/db";
 
 export const createCampaignController = async (req: Request, res: Response) => {
     try {
-        const { name, description, userTags, templateId } = req.body;
+        const { name, description, userTags, templateId, scheduledAt } = req.body;
 
-        const campaign = await db.insert(campaingsTable).values({ name, description, userTags, templateId }).returning();
+        const campaign = await db.insert(campaingsTable).values({ name, description, userTags, templateId, scheduledAt }).returning();
         return res.json(campaign);
     } catch (error: unknown) {
         console.error(error);

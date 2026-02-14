@@ -7,6 +7,8 @@ export const campaingsTable = pgTable("campaings", {
     description: varchar("description").notNull(),
     userTags: text("user_tags").array().notNull(),
     templateId: uuid("template_id").references(() => templatesTable.id),
+    scheduledAt: timestamp("scheduled_at"),
+    status: varchar("status").notNull().default("pending"),
     createdAt: timestamp("created_at").notNull().defaultNow(),
     updatedAt: timestamp("updated_at").notNull().defaultNow(),
 })
