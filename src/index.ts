@@ -1,13 +1,11 @@
 import express, { type Application } from "express";
 import { config } from "./config";
+import { registerRoutes } from "./routes";
 
 const app: Application = express();
 
 app.use(express.json());
-
-app.get("/", (_req, res) => {
-    res.json({ message: "Mail campaigns API", ok: true });
-});
+registerRoutes(app);
 
 app.get("/health", (_req, res) => {
     res.json({ status: "ok" });
