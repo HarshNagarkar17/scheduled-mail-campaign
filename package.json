@@ -7,6 +7,7 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "tsx watch src/index.ts",
+    "worker": "tsx watch src/worker/index.ts",
     "db:push": "drizzle-kit push",
     "db:studio": "drizzle-kit studio"
   },
@@ -16,6 +17,7 @@
   "devDependencies": {
     "@types/express": "^5.0.6",
     "@types/node": "^25.2.3",
+    "@types/nodemailer": "^7.0.10",
     "@types/pg": "^8.16.0",
     "drizzle-kit": "^0.31.9",
     "tsx": "^4.21.0",
@@ -25,6 +27,8 @@
     "dotenv": "^17.3.1",
     "drizzle-orm": "^0.45.1",
     "express": "^5.2.1",
+    "node-cron": "^4.2.1",
+    "nodemailer": "^8.0.1",
     "pg": "^8.18.0",
     "postgres": "^3.4.8",
     "zod": "^4.3.6"

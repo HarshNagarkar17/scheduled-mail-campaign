@@ -4,9 +4,9 @@ import { db } from "src/lib/db";
 
 export const createUserController = async (req: Request, res: Response) => {
     try {
-        const { email, name, age, occupation, location, maritalStatus, gender, metaData } = req.body;
+        const { email, name, age, occupation, location, maritalStatus, gender, tags, metaData } = req.body;
 
-        const user = await db.insert(usersTable).values({ email, name, age, occupation, location, maritalStatus, gender, metaData }).returning();
+        const user = await db.insert(usersTable).values({ email, name, age, occupation, location, maritalStatus, gender, tags: tags ?? [], metaData }).returning();
         return res.json(user);
     } catch (error: unknown) {
         console.error(error);

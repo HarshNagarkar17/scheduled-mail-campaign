@@ -24,6 +24,7 @@ export const createUserSchema = z.object({
     location: z.string().min(1),
     maritalStatus: z.string().min(1),
     gender: z.string().min(1),
+    tags: z.array(z.string()).default([]),
     metaData: z.record(z.string(), z.unknown()),
 });
 

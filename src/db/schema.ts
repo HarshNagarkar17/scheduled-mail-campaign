@@ -31,7 +31,23 @@ export const usersTable = pgTable("users", {
     location: varchar("location").notNull(),
     maritalStatus: varchar("marital_status").notNull(),
     gender: varchar("gender").notNull(),
+    tags: text("tags").array().notNull().default([]),
     metaData: jsonb("meta_data").notNull(),
+    createdAt: timestamp("created_at").notNull().defaultNow(),
+    updatedAt: timestamp("updated_at").notNull().defaultNow(),
+})
+
+export const jobsTable = pgTable("jobs", {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: uuid("user_id").notNull().references(() => usersTable.id),
+    templateId: uuid("template_id").notNull().references(() => templatesTable.id),
+    campaignId: uuid("campaign_id").references(() => campaingsTable.id),
+    status: varchar("status").notNull().default("pending"),
+    scheduledAt: timestamp("scheduled_at").notNull(),
+    startedAt: timestamp("started_at"),
+    completedAt: timestamp("completed_at"),
+    error: text("error"),
+    attempts: integer("attempts").notNull().default(0),
     createdAt: timestamp("created_at").notNull().defaultNow(),
     updatedAt: timestamp("updated_at").notNull().defaultNow(),
 })
